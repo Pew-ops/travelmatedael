@@ -74,14 +74,6 @@ function Destinations() {
     }
   };
 
-  const handleImageUpload = async (file) => {
-    const storageRef = ref(storage, `destinations/${Date.now()}_${file.name}`);
-    
-    await uploadBytes(storageRef, file);
-    const downloadURL = await getDownloadURL(storageRef);
-    return downloadURL;
-  };
-
   const handleSubmit = async (e) => {
     e.preventDefault();
     setUploading(true);
